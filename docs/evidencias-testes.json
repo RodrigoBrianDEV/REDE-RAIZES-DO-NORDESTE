@@ -1,0 +1,1689 @@
+[
+  {
+    "nome": "T01 Login cliente",
+    "metodo": "POST",
+    "rota": "/auth/login",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "email": "cliente@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "accessToken": "[omitido]",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "perfil": "CLIENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T02 Login gerente",
+    "metodo": "POST",
+    "rota": "/auth/login",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "email": "gerente@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "accessToken": "[omitido]",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "perfil": "GERENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T03 Sem token",
+    "metodo": "GET",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: nenhum",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 401,
+    "recebido": 401,
+    "resposta": {
+      "error": "ERRO_401",
+      "message": "Token ausente ou invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.539518+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T04 Cliente sem permissao",
+    "metodo": "POST",
+    "rota": "/produtos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Bolo",
+      "preco": 500
+    },
+    "esperado": 403,
+    "recebido": 403,
+    "resposta": {
+      "error": "ERRO_403",
+      "message": "Sem permissao",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.540516+00:00",
+      "path": "/produtos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T05 Listar unidades",
+    "metodo": "GET",
+    "rota": "/unidades",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 2,
+      "dados": [
+        {
+          "id": 1,
+          "nome": "Matriz"
+        },
+        {
+          "id": 2,
+          "nome": "Unidade Centro"
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T06 Consultar cardapio",
+    "metodo": "GET",
+    "rota": "/produtos?unidadeId=1",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 2,
+      "dados": [
+        {
+          "id": 1,
+          "nome": "Cuscuz com queijo",
+          "preco": 1200,
+          "quantidade": 50
+        },
+        {
+          "id": 2,
+          "nome": "Suco de caju",
+          "preco": 600,
+          "quantidade": 50
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T07 Criar pedido",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "pedido-1",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "AGUARDANDO_PAGAMENTO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T08 Repetir pedido idempotente",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "pedido-1",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "AGUARDANDO_PAGAMENTO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T09 Filtrar canal",
+    "metodo": "GET",
+    "rota": "/pedidos?canalPedido=TOTEM",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 1,
+      "dados": [
+        {
+          "id": 1,
+          "cliente_id": 1,
+          "unidade_id": 1,
+          "canalPedido": "TOTEM",
+          "status": "AGUARDANDO_PAGAMENTO",
+          "total": 2400,
+          "desconto": 0,
+          "pontos_usados": 0,
+          "pontos_ganhos": 0,
+          "criado_em": "2026-12-03T18:27:16.545514+00:00"
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T10 Pagar aprovado",
+    "metodo": "POST",
+    "rota": "/pedidos/1/pagamentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "resultado": "APROVADO"
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "provedor": "MOCK",
+      "referencia": "mock-1",
+      "status": "APROVADO",
+      "mensagem": "Pagamento simulado, sem cobranca real"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T11 Consultar pago",
+    "metodo": "GET",
+    "rota": "/pedidos/1",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "PAGO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T12 Iniciar preparo",
+    "metodo": "PATCH",
+    "rota": "/pedidos/1/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "EM_PREPARO"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "EM_PREPARO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T13 Pedido pronto",
+    "metodo": "PATCH",
+    "rota": "/pedidos/1/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "PRONTO"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "PRONTO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T14 Entregar pedido",
+    "metodo": "PATCH",
+    "rota": "/pedidos/1/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "ENTREGUE"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "ENTREGUE",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 24,
+      "criado_em": "2026-12-03T18:27:16.545514+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T15 Criar pedido para recusa",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "pedido-2",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 2,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "AGUARDANDO_PAGAMENTO",
+      "total": 2400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.595533+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T16 Pagamento recusado",
+    "metodo": "POST",
+    "rota": "/pedidos/2/pagamentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "resultado": "RECUSADO"
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "provedor": "MOCK",
+      "referencia": "mock-2",
+      "status": "RECUSADO",
+      "mensagem": "Pagamento simulado, sem cobranca real"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T17 Conferir estoque estornado",
+    "metodo": "GET",
+    "rota": "/estoque?unidadeId=1",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 2,
+      "dados": [
+        {
+          "unidade_id": 1,
+          "produto_id": 1,
+          "quantidade": 48
+        },
+        {
+          "unidade_id": 1,
+          "produto_id": 2,
+          "quantidade": 50
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T18 Sem canal",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "sem-canal",
+    "entrada": {
+      "unidadeId": 1,
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 1
+        }
+      ]
+    },
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "canalPedido obrigatorio ou invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.615524+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T19 Quantidade negativa",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "negativo",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": -1
+        }
+      ]
+    },
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "quantidade invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.617526+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T20 Produto inexistente",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "inexistente",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 999,
+          "quantidade": 1
+        }
+      ]
+    },
+    "esperado": 404,
+    "recebido": 404,
+    "resposta": {
+      "error": "ERRO_404",
+      "message": "Registro nao encontrado",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.618523+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T21 Sem estoque",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "sem-estoque",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 999
+        }
+      ]
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Estoque insuficiente",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.619525+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T22 Transicao invalida",
+    "metodo": "PATCH",
+    "rota": "/pedidos/1/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "PRONTO"
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Transicao invalida",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.621525+00:00",
+      "path": "/pedidos/1/status"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T23 Auditoria",
+    "metodo": "GET",
+    "rota": "/auditoria?limit=100",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 100,
+      "total": 10,
+      "dados": [
+        {
+          "id": 1,
+          "usuario_id": 1,
+          "acao": "LOGIN",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.450957+00:00"
+        },
+        {
+          "id": 2,
+          "usuario_id": 2,
+          "acao": "LOGIN",
+          "recurso": "2",
+          "criado_em": "2026-12-03T18:27:16.529536+00:00"
+        },
+        {
+          "id": 3,
+          "usuario_id": 1,
+          "acao": "PEDIDO_CRIADO",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.546514+00:00"
+        },
+        {
+          "id": 4,
+          "usuario_id": 1,
+          "acao": "PAGAMENTO_APROVADO",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.559515+00:00"
+        },
+        {
+          "id": 5,
+          "usuario_id": 2,
+          "acao": "STATUS_EM_PREPARO",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.570514+00:00"
+        },
+        {
+          "id": 6,
+          "usuario_id": 2,
+          "acao": "STATUS_PRONTO",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.578546+00:00"
+        },
+        {
+          "id": 7,
+          "usuario_id": 2,
+          "acao": "STATUS_ENTREGUE",
+          "recurso": "1",
+          "criado_em": "2026-12-03T18:27:16.586517+00:00"
+        },
+        {
+          "id": 8,
+          "usuario_id": 1,
+          "acao": "PEDIDO_CRIADO",
+          "recurso": "2",
+          "criado_em": "2026-12-03T18:27:16.595533+00:00"
+        },
+        {
+          "id": 9,
+          "usuario_id": 1,
+          "acao": "PAGAMENTO_RECUSADO",
+          "recurso": "2",
+          "criado_em": "2026-12-03T18:27:16.606514+00:00"
+        },
+        {
+          "id": 10,
+          "usuario_id": 2,
+          "acao": "CONSULTA_AUDITORIA",
+          "recurso": "auditoria",
+          "criado_em": "2026-12-03T18:27:16.622523+00:00"
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T24 Saldo fidelidade",
+    "metodo": "GET",
+    "rota": "/fidelidade",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "pontos": 24,
+      "consentimento": true
+    },
+    "passou": true
+  },
+  {
+    "nome": "T25 Entrada estoque",
+    "metodo": "POST",
+    "rota": "/estoque/movimentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "unidadeId": 1,
+      "produtoId": 1,
+      "quantidade": 5
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "quantidade": 53
+    },
+    "passou": true
+  },
+  {
+    "nome": "T26 Criar pedido com resgate",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "resgate",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ],
+      "pontos": 10
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 3,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "AGUARDANDO_PAGAMENTO",
+      "total": 2300,
+      "desconto": 100,
+      "pontos_usados": 10,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.651035+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T27 Cancelar pedido",
+    "metodo": "PATCH",
+    "rota": "/pedidos/3/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "CANCELADO"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "cliente_id": 1,
+      "unidade_id": 1,
+      "canalPedido": "TOTEM",
+      "status": "CANCELADO",
+      "total": 2300,
+      "desconto": 100,
+      "pontos_usados": 10,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:16.651035+00:00",
+      "itens": [
+        {
+          "produto_id": 1,
+          "quantidade": 2,
+          "preco": 1200
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T28 Pontos devolvidos",
+    "metodo": "GET",
+    "rota": "/fidelidade",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "pontos": 24,
+      "consentimento": true
+    },
+    "passou": true
+  },
+  {
+    "nome": "T29 Login errado",
+    "metodo": "POST",
+    "rota": "/auth/login",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: nenhum",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "email": "cliente@teste.local",
+      "senha": "errada"
+    },
+    "esperado": 401,
+    "recebido": 401,
+    "resposta": {
+      "error": "ERRO_401",
+      "message": "Credenciais invalidas",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.736561+00:00",
+      "path": "/auth/login"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T30 Canal invalido",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "canal-ruim",
+    "entrada": {
+      "unidadeId": 1,
+      "canalPedido": "OUTRO",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "canalPedido obrigatorio ou invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.738561+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T31 Unidade inexistente",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "unidade-ruim",
+    "entrada": {
+      "unidadeId": 999,
+      "canalPedido": "TOTEM",
+      "itens": [
+        {
+          "produtoId": 1,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 404,
+    "recebido": 404,
+    "resposta": {
+      "error": "ERRO_404",
+      "message": "Registro nao encontrado",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.740560+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T32 Email invalido",
+    "metodo": "POST",
+    "rota": "/usuarios",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: nenhum",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Teste",
+      "email": "ruim",
+      "senha": "Teste@123"
+    },
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "Email invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.741561+00:00",
+      "path": "/usuarios"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T33 Outro cliente",
+    "metodo": "POST",
+    "rota": "/usuarios",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: nenhum",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Outro teste",
+      "email": "outro@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 4,
+      "perfil": "CLIENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T34 Login outro cliente",
+    "metodo": "POST",
+    "rota": "/auth/login",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: outro",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "email": "outro@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "accessToken": "[omitido]",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "perfil": "CLIENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T35 Pedido de outro cliente",
+    "metodo": "GET",
+    "rota": "/pedidos/1",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: outro",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 403,
+    "recebido": 403,
+    "resposta": {
+      "error": "ERRO_403",
+      "message": "Sem permissao",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.898104+00:00",
+      "path": "/pedidos/1"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T36 Revogar consentimento",
+    "metodo": "PATCH",
+    "rota": "/fidelidade/consentimento",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "consentimento": false
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "consentimento": false
+    },
+    "passou": true
+  },
+  {
+    "nome": "T37 Logout",
+    "metodo": "POST",
+    "rota": "/auth/logout",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {},
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "mensagem": "Saiu"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T38 Token revogado",
+    "metodo": "GET",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 401,
+    "recebido": 401,
+    "resposta": {
+      "error": "ERRO_401",
+      "message": "Token ausente ou invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:16.915108+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T39 Entrar novamente",
+    "metodo": "POST",
+    "rota": "/auth/login",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "email": "cliente@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "accessToken": "[omitido]",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "perfil": "CLIENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T40 Renovar token",
+    "metodo": "POST",
+    "rota": "/auth/refresh",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {},
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "accessToken": "[omitido]",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "perfil": "CLIENTE"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T41 Token anterior invalido",
+    "metodo": "GET",
+    "rota": "/usuarios/me",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: antigo",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 401,
+    "recebido": 401,
+    "resposta": {
+      "error": "ERRO_401",
+      "message": "Token ausente ou invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.003644+00:00",
+      "path": "/usuarios/me"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T42 Perfil sem hash de senha",
+    "metodo": "GET",
+    "rota": "/usuarios/me",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 1,
+      "nome": "Cliente teste",
+      "email": "cliente@teste.local",
+      "perfil": "CLIENTE",
+      "consentimento": 0,
+      "consentido_em": "2026-12-03T18:27:16.899102+00:00"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T43 Cadastrar unidade",
+    "metodo": "POST",
+    "rota": "/unidades",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Unidade Nova"
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 3,
+      "nome": "Unidade Nova"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T44 Consultar unidade",
+    "metodo": "GET",
+    "rota": "/unidades/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "nome": "Unidade Nova"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T45 Alterar unidade",
+    "metodo": "PATCH",
+    "rota": "/unidades/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Unidade Praia"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "nome": "Unidade Praia"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T46 Cadastrar produto",
+    "metodo": "POST",
+    "rota": "/produtos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Bolo",
+      "preco": 500
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 3,
+      "nome": "Bolo",
+      "preco": 500,
+      "ativo": 1
+    },
+    "passou": true
+  },
+  {
+    "nome": "T47 Alterar preco",
+    "metodo": "PATCH",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "preco": 700
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "nome": "Bolo",
+      "preco": 700,
+      "ativo": 1
+    },
+    "passou": true
+  },
+  {
+    "nome": "T48 Abastecer nova unidade",
+    "metodo": "POST",
+    "rota": "/estoque/movimentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "unidadeId": 3,
+      "produtoId": 3,
+      "quantidade": 8
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "quantidade": 8
+    },
+    "passou": true
+  },
+  {
+    "nome": "T49 Cardapio nova unidade",
+    "metodo": "GET",
+    "rota": "/produtos?unidadeId=3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 1,
+      "dados": [
+        {
+          "id": 3,
+          "nome": "Bolo",
+          "preco": 700,
+          "quantidade": 8
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T50 Pedido na nova unidade",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "novo",
+    "entrada": {
+      "unidadeId": 3,
+      "canalPedido": "APP",
+      "itens": [
+        {
+          "produtoId": 3,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 201,
+    "recebido": 201,
+    "resposta": {
+      "id": 4,
+      "cliente_id": 1,
+      "unidade_id": 3,
+      "canalPedido": "APP",
+      "status": "AGUARDANDO_PAGAMENTO",
+      "total": 1400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:17.081164+00:00",
+      "itens": [
+        {
+          "produto_id": 3,
+          "quantidade": 2,
+          "preco": 700
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T51 Reserva na unidade correta",
+    "metodo": "GET",
+    "rota": "/estoque?unidadeId=3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 1,
+      "dados": [
+        {
+          "unidade_id": 3,
+          "produto_id": 3,
+          "quantidade": 6
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T52 Chave com corpo diferente",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "novo",
+    "entrada": {
+      "unidadeId": 3,
+      "canalPedido": "WEB",
+      "itens": [
+        {
+          "produtoId": 3,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Chave usada com outro conteudo",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.095174+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T53 Repetir pagamento aprovado",
+    "metodo": "POST",
+    "rota": "/pedidos/1/pagamentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "resultado": "APROVADO"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "provedor": "MOCK",
+      "referencia": "mock-1",
+      "status": "APROVADO",
+      "mensagem": "Pagamento simulado, sem cobranca real"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T54 Excluir produto sem perder historico",
+    "metodo": "DELETE",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "nome": "Bolo",
+      "preco": 700,
+      "ativo": 0
+    },
+    "passou": true
+  },
+  {
+    "nome": "T55 Produto inativo invisivel",
+    "metodo": "GET",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 404,
+    "recebido": 404,
+    "resposta": {
+      "error": "ERRO_404",
+      "message": "Produto inativo",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.107200+00:00",
+      "path": "/produtos/3"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T56 Venda de produto inativo",
+    "metodo": "POST",
+    "rota": "/pedidos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": "inativo",
+    "entrada": {
+      "unidadeId": 3,
+      "canalPedido": "APP",
+      "itens": [
+        {
+          "produtoId": 3,
+          "quantidade": 2
+        }
+      ]
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Produto inativo",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.110170+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T57 Reativar produto",
+    "metodo": "PATCH",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "ativo": true
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 3,
+      "nome": "Bolo",
+      "preco": 700,
+      "ativo": 1
+    },
+    "passou": true
+  },
+  {
+    "nome": "T58 Cancelar reserva nova",
+    "metodo": "PATCH",
+    "rota": "/pedidos/4/status",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "status": "CANCELADO"
+    },
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "id": 4,
+      "cliente_id": 1,
+      "unidade_id": 3,
+      "canalPedido": "APP",
+      "status": "CANCELADO",
+      "total": 1400,
+      "desconto": 0,
+      "pontos_usados": 0,
+      "pontos_ganhos": 0,
+      "criado_em": "2026-12-03T18:27:17.081164+00:00",
+      "itens": [
+        {
+          "produto_id": 3,
+          "quantidade": 2,
+          "preco": 700
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T59 Estornar unidade correta",
+    "metodo": "GET",
+    "rota": "/estoque?unidadeId=3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 1,
+      "dados": [
+        {
+          "unidade_id": 3,
+          "produto_id": 3,
+          "quantidade": 8
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T60 Historico fidelidade",
+    "metodo": "GET",
+    "rota": "/fidelidade/historico",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 1,
+      "limit": 10,
+      "total": 2,
+      "dados": [
+        {
+          "pedidoId": 1,
+          "status": "ENTREGUE",
+          "pontosUsados": 0,
+          "pontosGanhos": 24,
+          "pedidoCriadoEm": "2026-12-03T18:27:16.545514+00:00"
+        },
+        {
+          "pedidoId": 3,
+          "status": "CANCELADO",
+          "pontosUsados": 10,
+          "pontosGanhos": 0,
+          "pedidoCriadoEm": "2026-12-03T18:27:16.651035+00:00"
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T61 Saida maior que estoque",
+    "metodo": "POST",
+    "rota": "/estoque/movimentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "unidadeId": 3,
+      "produtoId": 3,
+      "quantidade": -99
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Estoque insuficiente",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.140697+00:00",
+      "path": "/estoque/movimentos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T62 Cliente nao altera produto",
+    "metodo": "PATCH",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "preco": 1
+    },
+    "esperado": 403,
+    "recebido": 403,
+    "resposta": {
+      "error": "ERRO_403",
+      "message": "Sem permissao",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.141695+00:00",
+      "path": "/produtos/3"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T63 Cliente nao cria unidade",
+    "metodo": "POST",
+    "rota": "/unidades",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Outra"
+    },
+    "esperado": 403,
+    "recebido": 403,
+    "resposta": {
+      "error": "ERRO_403",
+      "message": "Sem permissao",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.143699+00:00",
+      "path": "/unidades"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T64 Preco invalido",
+    "metodo": "PATCH",
+    "rota": "/produtos/3",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: gerente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "preco": -1
+    },
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "preco invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.145698+00:00",
+      "path": "/produtos/3"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T65 Filtro de status invalido",
+    "metodo": "GET",
+    "rota": "/pedidos?status=INVENTADO",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "Status invalido",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.147703+00:00",
+      "path": "/pedidos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T66 Paginacao",
+    "metodo": "GET",
+    "rota": "/unidades?page=2&limit=1",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "page": 2,
+      "limit": 1,
+      "total": 3,
+      "dados": [
+        {
+          "id": 2,
+          "nome": "Unidade Centro"
+        }
+      ]
+    },
+    "passou": true
+  },
+  {
+    "nome": "T67 Paginacao invalida",
+    "metodo": "GET",
+    "rota": "/unidades?limit=101",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": null,
+    "esperado": 422,
+    "recebido": 422,
+    "resposta": {
+      "error": "ERRO_422",
+      "message": "Paginacao invalida",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.150702+00:00",
+      "path": "/unidades"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T68 Trocar pagamento ja processado",
+    "metodo": "POST",
+    "rota": "/pedidos/1/pagamentos",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "resultado": "RECUSADO"
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Pagamento ja processado",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.151699+00:00",
+      "path": "/pedidos/1/pagamentos"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T69 Cadastro duplicado",
+    "metodo": "POST",
+    "rota": "/usuarios",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: nenhum",
+    "chaveIdempotencia": null,
+    "entrada": {
+      "nome": "Teste",
+      "email": "cliente@teste.local",
+      "senha": "Teste@123"
+    },
+    "esperado": 409,
+    "recebido": 409,
+    "resposta": {
+      "error": "ERRO_409",
+      "message": "Email ja cadastrado",
+      "details": [],
+      "timestamp": "2026-12-03T18:27:17.153701+00:00",
+      "path": "/usuarios"
+    },
+    "passou": true
+  },
+  {
+    "nome": "T70 Logout token renovado",
+    "metodo": "POST",
+    "rota": "/auth/logout",
+    "precondicao": "Banco novo com seed; executar as etapas anteriores da colecao. Token: cliente",
+    "chaveIdempotencia": null,
+    "entrada": {},
+    "esperado": 200,
+    "recebido": 200,
+    "resposta": {
+      "mensagem": "Saiu"
+    },
+    "passou": true
+  }
+]

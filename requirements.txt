@@ -1,0 +1,1 @@
+# Usa apenas a biblioteca padrao do Python 3.11 ou superior.

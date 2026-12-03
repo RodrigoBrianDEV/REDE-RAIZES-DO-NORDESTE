@@ -1,0 +1,22 @@
+{
+  "aluno": "RODRIGO BRIAN BEZERRA ARAÚJO",
+  "ru": "5053607",
+  "fluxoEscolhido": "A - Pedido, pagamento mock e atualizacao de status",
+  "itens": [
+    {"requisito": "Introducao, objetivos, requisitos e conclusao", "evidencia": "5053607_Projeto_Back_End.pdf"},
+    {"requisito": "Casos de uso, DER, classes e sequencia", "evidencia": "docs/diagramas.pdf"},
+    {"requisito": "Camadas de dominio, aplicacao, infraestrutura e API", "evidencia": "domain/, application/, infrastructure/, api/"},
+    {"requisito": "Persistencia e integridade", "evidencia": "infrastructure/001_inicial.sql; SQLite com FK, UNIQUE e CHECK; transacoes"},
+    {"requisito": "Autenticacao, autorizacao, hash e auditoria", "evidencia": "T01-T04, T23, T35, T37-T42, T62-T63; PBKDF2 e tokens com hash"},
+    {"requisito": "Canal obrigatorio e filtro de pedidos", "evidencia": "T07, T09, T18, T30 e T50"},
+    {"requisito": "Estoque por unidade e indisponibilidade", "evidencia": "T17, T21, T48-T51, T56, T59 e T61"},
+    {"requisito": "Pagamento mock aprovado e recusado", "evidencia": "T10, T16, T53 e T68"},
+    {"requisito": "Fidelidade com consentimento e resgate", "evidencia": "T24, T26-T28, T36 e T60"},
+    {"requisito": "Promocao ou regra documentada", "situacao": "Proposta documentada, nao executada", "evidencia": "README.md e secao 4.2 do PDF"},
+    {"requisito": "API documentada e colecao executavel", "evidencia": "docs/openapi.json, /docs e docs/postman_collection.json"},
+    {"requisito": "Pelo menos 10 testes, 6 positivos e 4 negativos", "evidencia": "70 cenarios em docs/evidencias-testes.json; 132 verificacoes Newman em docs/newman-resultados.xml"},
+    {"requisito": "Reproducao e configuracao", "evidencia": "README.md, .env.example, requirements.txt, main.py e tests/testar.py"},
+    {"requisito": "Repositorio publico e PDF unico", "evidencia": "https://github.com/RodrigoBrianDEV/REDE-RAIZES-DO-NORDESTE; PDF na raiz"}
+  ],
+  "limitesDeclarados": ["Sem pagamento real", "Sem deploy publico da API; Swagger local conforme roteiro", "Promocoes apenas documentadas", "Sem reembolso de pedido pago", "Sem exclusao de unidade ou conta", "Retencao e anonimizacao automaticas apenas propostas", "Sem teste de carga ou alta disponibilidade"]
+}

@@ -1,0 +1,2530 @@
+{
+  "info": {
+    "name": "Raizes do Nordeste - Rodrigo - RU 5053607",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Rodar em ordem, em banco de demonstracao novo. Todos os valores monetarios em centavos."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get(\"execucao\")) pm.collectionVariables.set(\"execucao\", Date.now().toString());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth e acesso",
+      "item": [
+        {
+          "name": "T01 Login cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"cliente@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token_cliente\", pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T02 Login gerente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"gerente@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token_gerente\", pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T03 Sem token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_401\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T04 Cliente sem permissao",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Bolo\", \"preco\": 500}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_403\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fluxo principal",
+      "item": [
+        {
+          "name": "T05 Listar unidades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T06 Consultar cardapio",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos?unidadeId=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T07 Criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "pedido-1-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(2400); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"AGUARDANDO_PAGAMENTO\"); });",
+                  "pm.collectionVariables.set(\"pedido\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T08 Repetir pedido idempotente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "pedido-1-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo id\", function () { let v=pm.response.json(); v=v[\"id\"]; pm.expect(v).to.eql(1); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T09 Filtrar canal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos?canalPedido=TOTEM"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(1); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T10 Pagar aprovado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/pagamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resultado\": \"APROVADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"APROVADO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T11 Consultar pago",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"PAGO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T12 Iniciar preparo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"EM_PREPARO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"EM_PREPARO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T13 Pedido pronto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"PRONTO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"PRONTO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T14 Entregar pedido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"ENTREGUE\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"ENTREGUE\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T15 Criar pedido para recusa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "pedido-2-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"pedido_recusado\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T16 Pagamento recusado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido_recusado}}/pagamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resultado\": \"RECUSADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"RECUSADO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T17 Conferir estoque estornado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque?unidadeId=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo dados.0.quantidade\", function () { let v=pm.response.json(); v=v[\"dados\"];v=v[0];v=v[\"quantidade\"]; pm.expect(v).to.eql(48); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Erros e regras",
+      "item": [
+        {
+          "name": "T18 Sem canal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "sem-canal-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"itens\": [{\"produtoId\": 1, \"quantidade\": 1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T19 Quantidade negativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "negativo-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": -1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T20 Produto inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "inexistente-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 999, \"quantidade\": 1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_404\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T21 Sem estoque",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "sem-estoque-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 999}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T22 Transicao invalida",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"PRONTO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T23 Auditoria",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auditoria?limit=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Criacao auditada\", function () { pm.expect(pm.response.json().dados.some(x=>x.acao===\"PEDIDO_CRIADO\")).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fidelidade estoque e seguranca",
+      "item": [
+        {
+          "name": "T24 Saldo fidelidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/fidelidade"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo pontos\", function () { let v=pm.response.json(); v=v[\"pontos\"]; pm.expect(v).to.eql(24); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T25 Entrada estoque",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque/movimentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"produtoId\": 1, \"quantidade\": 5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T26 Criar pedido com resgate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "resgate-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}], \"pontos\": 10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(2300); });",
+                  "pm.collectionVariables.set(\"pedido_cancelar\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T27 Cancelar pedido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido_cancelar}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"CANCELADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"CANCELADO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T28 Pontos devolvidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/fidelidade"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo pontos\", function () { let v=pm.response.json(); v=v[\"pontos\"]; pm.expect(v).to.eql(24); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T29 Login errado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"cliente@teste.local\", \"senha\": \"errada\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_401\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T30 Canal invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "canal-ruim-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 1, \"canalPedido\": \"OUTRO\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T31 Unidade inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "unidade-ruim-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 999, \"canalPedido\": \"TOTEM\", \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_404\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T32 Email invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Teste\", \"email\": \"ruim\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T33 Outro cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Outro teste\", \"email\": \"outro@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T34 Login outro cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"outro@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token_outro\", pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T35 Pedido de outro cliente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_outro}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_403\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T36 Revogar consentimento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/fidelidade/consentimento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"consentimento\": false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo consentimento\", function () { let v=pm.response.json(); v=v[\"consentimento\"]; pm.expect(v).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T37 Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T38 Token revogado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_401\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gestao e validacoes adicionais",
+      "item": [
+        {
+          "name": "T39 Entrar novamente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"cliente@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token_cliente\", pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T40 Renovar token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token_cliente\", pm.response.json().accessToken);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"token_antigo\",pm.collectionVariables.get(\"token_cliente\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T41 Token anterior invalido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_antigo}}"
+              }
+            ],
+            "url": "{{baseUrl}}/usuarios/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_401\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T42 Perfil sem hash de senha",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/usuarios/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo perfil\", function () { let v=pm.response.json(); v=v[\"perfil\"]; pm.expect(v).to.eql(\"CLIENTE\"); });",
+                  "pm.test(\"Senha nao exposta\", function () { pm.expect(pm.response.json()).not.to.have.property(\"senha\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T43 Cadastrar unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Unidade Nova\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo id\", function () { let v=pm.response.json(); v=v[\"id\"]; pm.expect(v).to.eql(3); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T44 Consultar unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T45 Alterar unidade",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades/3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Unidade Praia\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo nome\", function () { let v=pm.response.json(); v=v[\"nome\"]; pm.expect(v).to.eql(\"Unidade Praia\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T46 Cadastrar produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Bolo\", \"preco\": 500}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo id\", function () { let v=pm.response.json(); v=v[\"id\"]; pm.expect(v).to.eql(3); });",
+                  "pm.test(\"Campo preco\", function () { let v=pm.response.json(); v=v[\"preco\"]; pm.expect(v).to.eql(500); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T47 Alterar preco",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"preco\": 700}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo preco\", function () { let v=pm.response.json(); v=v[\"preco\"]; pm.expect(v).to.eql(700); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T48 Abastecer nova unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque/movimentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 3, \"produtoId\": 3, \"quantidade\": 8}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo quantidade\", function () { let v=pm.response.json(); v=v[\"quantidade\"]; pm.expect(v).to.eql(8); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T49 Cardapio nova unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos?unidadeId=3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo dados.0.quantidade\", function () { let v=pm.response.json(); v=v[\"dados\"];v=v[0];v=v[\"quantidade\"]; pm.expect(v).to.eql(8); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T50 Pedido na nova unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "novo-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 3, \"canalPedido\": \"APP\", \"itens\": [{\"produtoId\": 3, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(1400); });",
+                  "pm.test(\"Campo canalPedido\", function () { let v=pm.response.json(); v=v[\"canalPedido\"]; pm.expect(v).to.eql(\"APP\"); });",
+                  "pm.collectionVariables.set(\"pedido_novo\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T51 Reserva na unidade correta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque?unidadeId=3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo dados.0.quantidade\", function () { let v=pm.response.json(); v=v[\"dados\"];v=v[0];v=v[\"quantidade\"]; pm.expect(v).to.eql(6); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T52 Chave com corpo diferente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "novo-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 3, \"canalPedido\": \"WEB\", \"itens\": [{\"produtoId\": 3, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T53 Repetir pagamento aprovado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/pagamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resultado\": \"APROVADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T54 Excluir produto sem perder historico",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo ativo\", function () { let v=pm.response.json(); v=v[\"ativo\"]; pm.expect(v).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T55 Produto inativo invisivel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_404\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T56 Venda de produto inativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "inativo-{{execucao}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 3, \"canalPedido\": \"APP\", \"itens\": [{\"produtoId\": 3, \"quantidade\": 2}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T57 Reativar produto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ativo\": true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo ativo\", function () { let v=pm.response.json(); v=v[\"ativo\"]; pm.expect(v).to.eql(1); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T58 Cancelar reserva nova",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido_novo}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"CANCELADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo status\", function () { let v=pm.response.json(); v=v[\"status\"]; pm.expect(v).to.eql(\"CANCELADO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T59 Estornar unidade correta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque?unidadeId=3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo dados.0.quantidade\", function () { let v=pm.response.json(); v=v[\"dados\"];v=v[0];v=v[\"quantidade\"]; pm.expect(v).to.eql(8); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T60 Historico fidelidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/fidelidade/historico"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(2); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T61 Saida maior que estoque",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/estoque/movimentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"unidadeId\": 3, \"produtoId\": 3, \"quantidade\": -99}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T62 Cliente nao altera produto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"preco\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_403\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T63 Cliente nao cria unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Outra\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_403\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T64 Preco invalido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gerente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/produtos/3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"preco\": -1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T65 Filtro de status invalido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos?status=INVENTADO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T66 Paginacao",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades?page=2&limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Campo page\", function () { let v=pm.response.json(); v=v[\"page\"]; pm.expect(v).to.eql(2); });",
+                  "pm.test(\"Campo limit\", function () { let v=pm.response.json(); v=v[\"limit\"]; pm.expect(v).to.eql(1); });",
+                  "pm.test(\"Campo total\", function () { let v=pm.response.json(); v=v[\"total\"]; pm.expect(v).to.eql(3); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T67 Paginacao invalida",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/unidades?limit=101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_422\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T68 Trocar pagamento ja processado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/pedidos/{{pedido}}/pagamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resultado\": \"RECUSADO\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T69 Cadastro duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Teste\", \"email\": \"cliente@teste.local\", \"senha\": \"Teste@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Erro padrao\", function () { let r=pm.response.json(); pm.expect(r.error).to.eql(\"ERRO_409\"); pm.expect(r.details).to.be.an(\"array\"); pm.expect(r).to.have.property(\"timestamp\"); pm.expect(r).to.have.property(\"path\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T70 Logout token renovado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_cliente}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Raizes do Nordeste - Rodrigo - RU 5053607" tests="70" time="0.862">
+  <testsuite name="Auth e acesso / T01 Login cliente" id="0e815383-3671-4192-aa33-28458f382528" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.092">
+    <testcase name="Status 200" time="0.092" classname="AuthEAcessoT01LoginCliente"/>
+  </testsuite>
+  <testsuite name="Auth e acesso / T02 Login gerente" id="92ffbfdc-1fdb-4139-a48f-1baf4be5f129" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.078">
+    <testcase name="Status 200" time="0.078" classname="AuthEAcessoT02LoginGerente"/>
+  </testsuite>
+  <testsuite name="Auth e acesso / T03 Sem token" id="280742d4-0851-40ad-ba15-28d1fe742a94" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 401" time="0.005" classname="AuthEAcessoT03SemToken"/>
+    <testcase name="Erro padrao" time="0.005" classname="AuthEAcessoT03SemToken"/>
+  </testsuite>
+  <testsuite name="Auth e acesso / T04 Cliente sem permissao" id="07837421-eec0-4fcf-8d0a-7af41136bb27" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 403" time="0.003" classname="AuthEAcessoT04ClienteSemPermissao"/>
+    <testcase name="Erro padrao" time="0.003" classname="AuthEAcessoT04ClienteSemPermissao"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T05 Listar unidades" id="ce3f738b-0b54-488c-aae5-85f0f185dc2a" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="FluxoPrincipalT05ListarUnidades"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T06 Consultar cardapio" id="3b3804be-3091-492d-b1db-f5f7e34a8736" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="FluxoPrincipalT06ConsultarCardapio"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T07 Criar pedido" id="36ccfd15-b588-4cb7-9f69-3afce919dfc9" timestamp="2026-12-03T18:27:24.621Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Status 201" time="0.012" classname="FluxoPrincipalT07CriarPedido"/>
+    <testcase name="Campo total" time="0.012" classname="FluxoPrincipalT07CriarPedido"/>
+    <testcase name="Campo status" time="0.012" classname="FluxoPrincipalT07CriarPedido"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T08 Repetir pedido idempotente" id="de0247db-2204-4403-b54b-82d7238122a7" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="FluxoPrincipalT08RepetirPedidoIdempotente"/>
+    <testcase name="Campo id" time="0.004" classname="FluxoPrincipalT08RepetirPedidoIdempotente"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T09 Filtrar canal" id="06ca4988-4c17-46a7-8a5f-e6c74905d453" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="FluxoPrincipalT09FiltrarCanal"/>
+    <testcase name="Campo total" time="0.003" classname="FluxoPrincipalT09FiltrarCanal"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T10 Pagar aprovado" id="2d980064-c33a-46f6-88b5-a4cb3e8e7004" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 201" time="0.010" classname="FluxoPrincipalT10PagarAprovado"/>
+    <testcase name="Campo status" time="0.010" classname="FluxoPrincipalT10PagarAprovado"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T11 Consultar pago" id="52856ec5-82dc-47e2-b284-6747fd2ce302" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="FluxoPrincipalT11ConsultarPago"/>
+    <testcase name="Campo status" time="0.004" classname="FluxoPrincipalT11ConsultarPago"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T12 Iniciar preparo" id="57a9583b-31da-4a9e-b9e1-23c4a8083ede" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="FluxoPrincipalT12IniciarPreparo"/>
+    <testcase name="Campo status" time="0.010" classname="FluxoPrincipalT12IniciarPreparo"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T13 Pedido pronto" id="483e1251-2871-40b6-a589-dffc8ed83c19" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status 200" time="0.012" classname="FluxoPrincipalT13PedidoPronto"/>
+    <testcase name="Campo status" time="0.012" classname="FluxoPrincipalT13PedidoPronto"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T14 Entregar pedido" id="e3d9b0c2-2adf-43f2-b473-9d9e8ef74780" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="FluxoPrincipalT14EntregarPedido"/>
+    <testcase name="Campo status" time="0.011" classname="FluxoPrincipalT14EntregarPedido"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T15 Criar pedido para recusa" id="feb6c752-030d-4954-800a-67581a339758" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 201" time="0.011" classname="FluxoPrincipalT15CriarPedidoParaRecusa"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T16 Pagamento recusado" id="b897bfa5-6c31-44d5-b473-e9bc0f4adbbc" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 201" time="0.010" classname="FluxoPrincipalT16PagamentoRecusado"/>
+    <testcase name="Campo status" time="0.010" classname="FluxoPrincipalT16PagamentoRecusado"/>
+  </testsuite>
+  <testsuite name="Fluxo principal / T17 Conferir estoque estornado" id="ff5385d2-2697-4ee3-8aaf-bc536f0172d2" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="FluxoPrincipalT17ConferirEstoqueEstornado"/>
+    <testcase name="Campo dados.0.quantidade" time="0.005" classname="FluxoPrincipalT17ConferirEstoqueEstornado"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T18 Sem canal" id="e2583aca-abe7-447d-a94d-8f8092499d08" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="ErrosERegrasT18SemCanal"/>
+    <testcase name="Erro padrao" time="0.003" classname="ErrosERegrasT18SemCanal"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T19 Quantidade negativa" id="e1794018-aaa9-46f0-9336-4491557373f6" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="ErrosERegrasT19QuantidadeNegativa"/>
+    <testcase name="Erro padrao" time="0.003" classname="ErrosERegrasT19QuantidadeNegativa"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T20 Produto inexistente" id="4eb7c5bd-cd70-4f90-91b7-bc669ad35d1d" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 404" time="0.003" classname="ErrosERegrasT20ProdutoInexistente"/>
+    <testcase name="Erro padrao" time="0.003" classname="ErrosERegrasT20ProdutoInexistente"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T21 Sem estoque" id="01bf523d-e9d7-40a9-800a-dc73b9bdfb0c" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 409" time="0.003" classname="ErrosERegrasT21SemEstoque"/>
+    <testcase name="Erro padrao" time="0.003" classname="ErrosERegrasT21SemEstoque"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T22 Transicao invalida" id="192ade87-e94d-4265-bde9-8d8f320e3be0" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 409" time="0.003" classname="ErrosERegrasT22TransicaoInvalida"/>
+    <testcase name="Erro padrao" time="0.003" classname="ErrosERegrasT22TransicaoInvalida"/>
+  </testsuite>
+  <testsuite name="Erros e regras / T23 Auditoria" id="792903e1-9e0e-435e-93bf-12fd507c9ac2" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="ErrosERegrasT23Auditoria"/>
+    <testcase name="Criacao auditada" time="0.009" classname="ErrosERegrasT23Auditoria"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T24 Saldo fidelidade" id="95df67b0-ce2c-4e93-ad3c-92f6147e9ae7" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="FidelidadeEstoqueESegurancaT24SaldoFidelidade"/>
+    <testcase name="Campo pontos" time="0.003" classname="FidelidadeEstoqueESegurancaT24SaldoFidelidade"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T25 Entrada estoque" id="cb4372a3-d7fe-4715-a769-1e73c2bfe74f" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="Status 201" time="0.009" classname="FidelidadeEstoqueESegurancaT25EntradaEstoque"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T26 Criar pedido com resgate" id="d91ab37b-7726-44aa-8386-2dd473a0037d" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status 201" time="0.011" classname="FidelidadeEstoqueESegurancaT26CriarPedidoComResgate"/>
+    <testcase name="Campo total" time="0.011" classname="FidelidadeEstoqueESegurancaT26CriarPedidoComResgate"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T27 Cancelar pedido" id="9b33dd89-c7fa-4e7a-b8c3-60cc4236d6b3" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="FidelidadeEstoqueESegurancaT27CancelarPedido"/>
+    <testcase name="Campo status" time="0.010" classname="FidelidadeEstoqueESegurancaT27CancelarPedido"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T28 Pontos devolvidos" id="c67354c7-f15b-4f2e-9011-b052bcc529a8" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="FidelidadeEstoqueESegurancaT28PontosDevolvidos"/>
+    <testcase name="Campo pontos" time="0.004" classname="FidelidadeEstoqueESegurancaT28PontosDevolvidos"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T29 Login errado" id="f55d5e45-5bc7-4dcb-bac0-ac5cffdb9975" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.071">
+    <testcase name="Status 401" time="0.071" classname="FidelidadeEstoqueESegurancaT29LoginErrado"/>
+    <testcase name="Erro padrao" time="0.071" classname="FidelidadeEstoqueESegurancaT29LoginErrado"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T30 Canal invalido" id="496d396a-d30a-446b-b9f1-1854b4c137f5" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="FidelidadeEstoqueESegurancaT30CanalInvalido"/>
+    <testcase name="Erro padrao" time="0.003" classname="FidelidadeEstoqueESegurancaT30CanalInvalido"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T31 Unidade inexistente" id="8ec0782c-e2f7-4fb8-8497-724484b52919" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 404" time="0.003" classname="FidelidadeEstoqueESegurancaT31UnidadeInexistente"/>
+    <testcase name="Erro padrao" time="0.003" classname="FidelidadeEstoqueESegurancaT31UnidadeInexistente"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T32 Email invalido" id="f53649b8-f649-4728-af8f-025d99873496" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status 422" time="0.002" classname="FidelidadeEstoqueESegurancaT32EmailInvalido"/>
+    <testcase name="Erro padrao" time="0.002" classname="FidelidadeEstoqueESegurancaT32EmailInvalido"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T33 Outro cliente" id="f1f71e59-bd06-4aa0-b154-db6c8309b9ee" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.076">
+    <testcase name="Status 201" time="0.076" classname="FidelidadeEstoqueESegurancaT33OutroCliente"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T34 Login outro cliente" id="0812a8ba-48c8-404e-9137-13004f65795a" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.078">
+    <testcase name="Status 200" time="0.078" classname="FidelidadeEstoqueESegurancaT34LoginOutroCliente"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T35 Pedido de outro cliente" id="b5c9d0c8-72c1-46fa-8b4c-53aa0ad1cc18" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 403" time="0.004" classname="FidelidadeEstoqueESegurancaT35PedidoDeOutroCliente"/>
+    <testcase name="Erro padrao" time="0.004" classname="FidelidadeEstoqueESegurancaT35PedidoDeOutroCliente"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T36 Revogar consentimento" id="9458cdcb-a7a5-4007-b04c-107ad8557d1a" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="FidelidadeEstoqueESegurancaT36RevogarConsentimento"/>
+    <testcase name="Campo consentimento" time="0.008" classname="FidelidadeEstoqueESegurancaT36RevogarConsentimento"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T37 Logout" id="aede97a0-d5fc-4858-9b51-92a3093691e7" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="FidelidadeEstoqueESegurancaT37Logout"/>
+  </testsuite>
+  <testsuite name="Fidelidade estoque e seguranca / T38 Token revogado" id="747cdc79-e782-4094-96c9-fb3a98334a88" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 401" time="0.004" classname="FidelidadeEstoqueESegurancaT38TokenRevogado"/>
+    <testcase name="Erro padrao" time="0.004" classname="FidelidadeEstoqueESegurancaT38TokenRevogado"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T39 Entrar novamente" id="830e75fe-ea67-43e8-8b63-c510f48deb4b" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.074">
+    <testcase name="Status 200" time="0.074" classname="GestaoEValidacoesAdicionaisT39EntrarNovamente"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T40 Renovar token" id="bb329ec6-9002-448b-8e58-697d0c7cb81e" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="GestaoEValidacoesAdicionaisT40RenovarToken"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T41 Token anterior invalido" id="6f046ba8-194c-44b9-80aa-e6b6b06e866a" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 401" time="0.003" classname="GestaoEValidacoesAdicionaisT41TokenAnteriorInvalido"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT41TokenAnteriorInvalido"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T42 Perfil sem hash de senha" id="e7e6e211-197a-48d3-b329-78517c4f0778" timestamp="2026-12-03T18:27:24.621Z" tests="3" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="GestaoEValidacoesAdicionaisT42PerfilSemHashDeSenha"/>
+    <testcase name="Campo perfil" time="0.009" classname="GestaoEValidacoesAdicionaisT42PerfilSemHashDeSenha"/>
+    <testcase name="Senha nao exposta" time="0.009" classname="GestaoEValidacoesAdicionaisT42PerfilSemHashDeSenha"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T43 Cadastrar unidade" id="7637fb9b-5131-4709-938b-6a2399e2637b" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status 201" time="0.012" classname="GestaoEValidacoesAdicionaisT43CadastrarUnidade"/>
+    <testcase name="Campo id" time="0.012" classname="GestaoEValidacoesAdicionaisT43CadastrarUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T44 Consultar unidade" id="1c693b1a-28ef-43ab-8ef7-73d70532d5b5" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="GestaoEValidacoesAdicionaisT44ConsultarUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T45 Alterar unidade" id="d97e52ca-2137-4eb4-8f71-135419c5dc5a" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="GestaoEValidacoesAdicionaisT45AlterarUnidade"/>
+    <testcase name="Campo nome" time="0.010" classname="GestaoEValidacoesAdicionaisT45AlterarUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T46 Cadastrar produto" id="92ad032a-8ef1-46a2-bd11-dc9b0f5c8275" timestamp="2026-12-03T18:27:24.621Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Status 201" time="0.010" classname="GestaoEValidacoesAdicionaisT46CadastrarProduto"/>
+    <testcase name="Campo id" time="0.010" classname="GestaoEValidacoesAdicionaisT46CadastrarProduto"/>
+    <testcase name="Campo preco" time="0.010" classname="GestaoEValidacoesAdicionaisT46CadastrarProduto"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T47 Alterar preco" id="2c304b8e-8510-413a-a965-7c1854185960" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="GestaoEValidacoesAdicionaisT47AlterarPreco"/>
+    <testcase name="Campo preco" time="0.010" classname="GestaoEValidacoesAdicionaisT47AlterarPreco"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T48 Abastecer nova unidade" id="aee72376-728f-4239-ab48-89454b2a9ef5" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 201" time="0.010" classname="GestaoEValidacoesAdicionaisT48AbastecerNovaUnidade"/>
+    <testcase name="Campo quantidade" time="0.010" classname="GestaoEValidacoesAdicionaisT48AbastecerNovaUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T49 Cardapio nova unidade" id="132203b5-c816-44f8-a3e9-19f7f63df39d" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="GestaoEValidacoesAdicionaisT49CardapioNovaUnidade"/>
+    <testcase name="Campo dados.0.quantidade" time="0.003" classname="GestaoEValidacoesAdicionaisT49CardapioNovaUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T50 Pedido na nova unidade" id="114148db-4827-47cf-b191-048f8106eeab" timestamp="2026-12-03T18:27:24.621Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Status 201" time="0.010" classname="GestaoEValidacoesAdicionaisT50PedidoNaNovaUnidade"/>
+    <testcase name="Campo total" time="0.010" classname="GestaoEValidacoesAdicionaisT50PedidoNaNovaUnidade"/>
+    <testcase name="Campo canalPedido" time="0.010" classname="GestaoEValidacoesAdicionaisT50PedidoNaNovaUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T51 Reserva na unidade correta" id="b46dca8b-a20f-44b5-8484-3cd2cb1122d1" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="GestaoEValidacoesAdicionaisT51ReservaNaUnidadeCorreta"/>
+    <testcase name="Campo dados.0.quantidade" time="0.003" classname="GestaoEValidacoesAdicionaisT51ReservaNaUnidadeCorreta"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T52 Chave com corpo diferente" id="b9045b0d-2609-4e19-a433-da62390211de" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status 409" time="0.002" classname="GestaoEValidacoesAdicionaisT52ChaveComCorpoDiferente"/>
+    <testcase name="Erro padrao" time="0.002" classname="GestaoEValidacoesAdicionaisT52ChaveComCorpoDiferente"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T53 Repetir pagamento aprovado" id="cbf5da84-4d3c-46c8-825b-9b30460c2705" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="GestaoEValidacoesAdicionaisT53RepetirPagamentoAprovado"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T54 Excluir produto sem perder historico" id="f2c02c85-4ec8-4416-b0db-709e5d662514" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="GestaoEValidacoesAdicionaisT54ExcluirProdutoSemPerderHistorico"/>
+    <testcase name="Campo ativo" time="0.010" classname="GestaoEValidacoesAdicionaisT54ExcluirProdutoSemPerderHistorico"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T55 Produto inativo invisivel" id="ecad7c59-8eb2-4d8f-ae90-d5c4883783d3" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 404" time="0.003" classname="GestaoEValidacoesAdicionaisT55ProdutoInativoInvisivel"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT55ProdutoInativoInvisivel"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T56 Venda de produto inativo" id="190c0629-ff0d-4896-aad0-539700e7c9aa" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 409" time="0.003" classname="GestaoEValidacoesAdicionaisT56VendaDeProdutoInativo"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT56VendaDeProdutoInativo"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T57 Reativar produto" id="f2196843-e9ad-451a-84c7-65c7a5fcea48" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="GestaoEValidacoesAdicionaisT57ReativarProduto"/>
+    <testcase name="Campo ativo" time="0.010" classname="GestaoEValidacoesAdicionaisT57ReativarProduto"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T58 Cancelar reserva nova" id="363e38e2-f212-4b39-91cf-25edbd345963" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="GestaoEValidacoesAdicionaisT58CancelarReservaNova"/>
+    <testcase name="Campo status" time="0.011" classname="GestaoEValidacoesAdicionaisT58CancelarReservaNova"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T59 Estornar unidade correta" id="4dc6c8f9-5bb4-49a7-86c1-7a40dd74cd68" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="GestaoEValidacoesAdicionaisT59EstornarUnidadeCorreta"/>
+    <testcase name="Campo dados.0.quantidade" time="0.005" classname="GestaoEValidacoesAdicionaisT59EstornarUnidadeCorreta"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T60 Historico fidelidade" id="67d15759-c05b-459c-aa1a-dcb84a1a10a0" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status 200" time="0.012" classname="GestaoEValidacoesAdicionaisT60HistoricoFidelidade"/>
+    <testcase name="Campo total" time="0.012" classname="GestaoEValidacoesAdicionaisT60HistoricoFidelidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T61 Saida maior que estoque" id="3f9240a3-4f56-4a1a-a9dc-c77aba60a4bc" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 409" time="0.004" classname="GestaoEValidacoesAdicionaisT61SaidaMaiorQueEstoque"/>
+    <testcase name="Erro padrao" time="0.004" classname="GestaoEValidacoesAdicionaisT61SaidaMaiorQueEstoque"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T62 Cliente nao altera produto" id="197c1977-153b-4415-9c70-a1fb2e46ec4e" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 403" time="0.003" classname="GestaoEValidacoesAdicionaisT62ClienteNaoAlteraProduto"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT62ClienteNaoAlteraProduto"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T63 Cliente nao cria unidade" id="294fa3e4-3214-4ac3-9180-9cc35cceee01" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 403" time="0.003" classname="GestaoEValidacoesAdicionaisT63ClienteNaoCriaUnidade"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT63ClienteNaoCriaUnidade"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T64 Preco invalido" id="9b186650-ed12-4240-a225-03e831fb3f1f" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="GestaoEValidacoesAdicionaisT64PrecoInvalido"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT64PrecoInvalido"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T65 Filtro de status invalido" id="c26e7041-fc2e-49ea-a3ec-3db09668747c" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="GestaoEValidacoesAdicionaisT65FiltroDeStatusInvalido"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT65FiltroDeStatusInvalido"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T66 Paginacao" id="00d8f626-1025-4be1-b129-4bab66fbc4e8" timestamp="2026-12-03T18:27:24.621Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Status 200" time="0.002" classname="GestaoEValidacoesAdicionaisT66Paginacao"/>
+    <testcase name="Campo page" time="0.002" classname="GestaoEValidacoesAdicionaisT66Paginacao"/>
+    <testcase name="Campo limit" time="0.002" classname="GestaoEValidacoesAdicionaisT66Paginacao"/>
+    <testcase name="Campo total" time="0.002" classname="GestaoEValidacoesAdicionaisT66Paginacao"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T67 Paginacao invalida" id="9221a622-0e23-4615-88b3-a5fbfce64f0a" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="GestaoEValidacoesAdicionaisT67PaginacaoInvalida"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT67PaginacaoInvalida"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T68 Trocar pagamento ja processado" id="8586e2f4-769a-434b-b6f6-e250953a1adb" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 409" time="0.003" classname="GestaoEValidacoesAdicionaisT68TrocarPagamentoJaProcessado"/>
+    <testcase name="Erro padrao" time="0.003" classname="GestaoEValidacoesAdicionaisT68TrocarPagamentoJaProcessado"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T69 Cadastro duplicado" id="f3d3f2d3-64fd-425b-a818-0c830ec64923" timestamp="2026-12-03T18:27:24.621Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status 409" time="0.002" classname="GestaoEValidacoesAdicionaisT69CadastroDuplicado"/>
+    <testcase name="Erro padrao" time="0.002" classname="GestaoEValidacoesAdicionaisT69CadastroDuplicado"/>
+  </testsuite>
+  <testsuite name="Gestao e validacoes adicionais / T70 Logout token renovado" id="bcb0f9bf-28e4-491d-8a29-ac223d4f0e62" timestamp="2026-12-03T18:27:24.621Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="GestaoEValidacoesAdicionaisT70LogoutTokenRenovado"/>
+  </testsuite>
+</testsuites>

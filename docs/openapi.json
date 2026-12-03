@@ -1,0 +1,4765 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Raizes do Nordeste",
+    "version": "1.1.0",
+    "description": "RODRIGO BRIAN BEZERRA ARAÚJO - RU 5053607. Projeto didatico local."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/usuarios": {
+      "post": {
+        "summary": "Cadastrar cliente",
+        "description": "Permissoes: Publico. Valores monetarios em centavos.",
+        "tags": [
+          "usuarios"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "422": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Email invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.741561+00:00",
+                  "path": "/usuarios"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "perfil": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 4,
+                  "perfil": "CLIENTE"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Email ja cadastrado",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.153701+00:00",
+                  "path": "/usuarios"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "senha": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  },
+                  "consentimento": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "nome",
+                  "email",
+                  "senha"
+                ]
+              },
+              "example": {
+                "nome": "Cliente exemplo",
+                "email": "novo@teste.local",
+                "senha": "Teste@123",
+                "consentimento": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Entrar e receber token",
+        "description": "Permissoes: Publico. Valores monetarios em centavos.",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accessToken": {
+                      "type": "string"
+                    },
+                    "tokenType": {
+                      "type": "string"
+                    },
+                    "expiresIn": {
+                      "type": "integer"
+                    },
+                    "perfil": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "accessToken": "[omitido]",
+                  "tokenType": "Bearer",
+                  "expiresIn": 3600,
+                  "perfil": "CLIENTE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Credenciais invalidas",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.736561+00:00",
+                  "path": "/auth/login"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/login"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/login"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/login"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/login"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "senha": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "senha"
+                ]
+              },
+              "example": {
+                "email": "cliente@teste.local",
+                "senha": "Teste@123"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revogar token atual",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensagem": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "mensagem": "Saiu"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/logout"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/logout"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/logout"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/logout"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/logout"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Renovar token e revogar o anterior",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accessToken": {
+                      "type": "string"
+                    },
+                    "tokenType": {
+                      "type": "string"
+                    },
+                    "expiresIn": {
+                      "type": "integer"
+                    },
+                    "perfil": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "accessToken": "[omitido]",
+                  "tokenType": "Bearer",
+                  "expiresIn": 3600,
+                  "perfil": "CLIENTE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/refresh"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/refresh"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/refresh"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/refresh"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auth/refresh"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/me": {
+      "get": {
+        "summary": "Consultar proprio perfil",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "usuarios"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Token ausente ou invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.003644+00:00",
+                  "path": "/usuarios/me"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "perfil": {
+                      "type": "string"
+                    },
+                    "consentimento": {
+                      "type": "integer"
+                    },
+                    "consentido_em": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "nome": "Cliente teste",
+                  "email": "cliente@teste.local",
+                  "perfil": "CLIENTE",
+                  "consentimento": 0,
+                  "consentido_em": "2026-12-03T18:27:16.899102+00:00"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios/me"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios/me"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios/me"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/usuarios/me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unidades": {
+      "get": {
+        "summary": "Listar unidades",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "unidades"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "nome": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 2,
+                  "dados": [
+                    {
+                      "id": 1,
+                      "nome": "Matriz"
+                    },
+                    {
+                      "id": 2,
+                      "nome": "Unidade Centro"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Paginacao invalida",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.150702+00:00",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Cadastrar unidade",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "unidades"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Unidade Nova"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Sem permissao",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.143699+00:00",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "nome"
+                ]
+              },
+              "example": {
+                "nome": "Unidade Nova"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unidades/{id}": {
+      "get": {
+        "summary": "Consultar unidade",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "unidades"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Unidade Nova"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Alterar nome da unidade",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "unidades"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Unidade Praia"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/unidades/{id}"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "nome"
+                ]
+              },
+              "example": {
+                "nome": "Unidade Praia"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos": {
+      "get": {
+        "summary": "Consultar cardapio e saldo por unidade",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "produtos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "unidadeId",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "nome": {
+                            "type": "string"
+                          },
+                          "preco": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 2,
+                  "dados": [
+                    {
+                      "id": 1,
+                      "nome": "Cuscuz com queijo",
+                      "preco": 1200,
+                      "quantidade": 50
+                    },
+                    {
+                      "id": 2,
+                      "nome": "Suco de caju",
+                      "preco": 600,
+                      "quantidade": 50
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Cadastrar produto",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "produtos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "403": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Sem permissao",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.540516+00:00",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "preco": {
+                      "type": "integer"
+                    },
+                    "ativo": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Bolo",
+                  "preco": 500,
+                  "ativo": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "preco": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "nome",
+                  "preco"
+                ]
+              },
+              "example": {
+                "nome": "Bolo de milho",
+                "preco": 500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos/{id}": {
+      "get": {
+        "summary": "Consultar produto",
+        "description": "Permissoes: Autenticado; inativo apenas GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "produtos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Produto inativo",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.107200+00:00",
+                  "path": "/produtos/3"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "preco": {
+                      "type": "integer"
+                    },
+                    "ativo": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Bolo de milho",
+                  "preco": 500,
+                  "ativo": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Alterar produto ou reativar",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "produtos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "preco": {
+                      "type": "integer"
+                    },
+                    "ativo": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Bolo",
+                  "preco": 700,
+                  "ativo": 1
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Sem permissao",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.141695+00:00",
+                  "path": "/produtos/3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "preco invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.145698+00:00",
+                  "path": "/produtos/3"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "preco": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ativo": {
+                    "type": "boolean"
+                  }
+                },
+                "minProperties": 1,
+                "anyOf": [
+                  {
+                    "required": [
+                      "nome"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "preco"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ativo"
+                    ]
+                  }
+                ]
+              },
+              "example": {
+                "nome": "Bolo",
+                "preco": 700,
+                "ativo": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Desativar produto preservando os pedidos",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "produtos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "preco": {
+                      "type": "integer"
+                    },
+                    "ativo": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 3,
+                  "nome": "Bolo",
+                  "preco": 700,
+                  "ativo": 0
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/produtos/{id}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque": {
+      "get": {
+        "summary": "Consultar estoque por unidade",
+        "description": "Permissoes: GERENTE, ADMIN ou ATENDENTE. Valores monetarios em centavos.",
+        "tags": [
+          "estoque"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "unidadeId",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "unidade_id": {
+                            "type": "integer"
+                          },
+                          "produto_id": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 2,
+                  "dados": [
+                    {
+                      "unidade_id": 1,
+                      "produto_id": 1,
+                      "quantidade": 48
+                    },
+                    {
+                      "unidade_id": 1,
+                      "produto_id": 2,
+                      "quantidade": 50
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque/movimentos": {
+      "post": {
+        "summary": "Entrada ou saida manual",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "estoque"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "quantidade": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "quantidade": 53
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Estoque insuficiente",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.140697+00:00",
+                  "path": "/estoque/movimentos"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque/movimentos"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque/movimentos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque/movimentos"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/estoque/movimentos"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "unidadeId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "produtoId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "quantidade": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "unidadeId",
+                  "produtoId",
+                  "quantidade"
+                ]
+              },
+              "example": {
+                "unidadeId": 1,
+                "produtoId": 1,
+                "quantidade": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos": {
+      "post": {
+        "summary": "Criar pedido e reservar estoque",
+        "description": "Permissoes: CLIENTE, ATENDENTE, GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "pedidos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "example": "pedido-exemplo-1"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "cliente_id": {
+                      "type": "integer"
+                    },
+                    "unidade_id": {
+                      "type": "integer"
+                    },
+                    "canalPedido": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "desconto": {
+                      "type": "integer"
+                    },
+                    "pontos_usados": {
+                      "type": "integer"
+                    },
+                    "pontos_ganhos": {
+                      "type": "integer"
+                    },
+                    "criado_em": {
+                      "type": "string"
+                    },
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "produto_id": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          },
+                          "preco": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "cliente_id": 1,
+                  "unidade_id": 1,
+                  "canalPedido": "TOTEM",
+                  "status": "AGUARDANDO_PAGAMENTO",
+                  "total": 2400,
+                  "desconto": 0,
+                  "pontos_usados": 0,
+                  "pontos_ganhos": 0,
+                  "criado_em": "2026-12-03T18:27:16.545514+00:00",
+                  "itens": [
+                    {
+                      "produto_id": 1,
+                      "quantidade": 2,
+                      "preco": 1200
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "cliente_id": {
+                      "type": "integer"
+                    },
+                    "unidade_id": {
+                      "type": "integer"
+                    },
+                    "canalPedido": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "desconto": {
+                      "type": "integer"
+                    },
+                    "pontos_usados": {
+                      "type": "integer"
+                    },
+                    "pontos_ganhos": {
+                      "type": "integer"
+                    },
+                    "criado_em": {
+                      "type": "string"
+                    },
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "produto_id": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          },
+                          "preco": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "cliente_id": 1,
+                  "unidade_id": 1,
+                  "canalPedido": "TOTEM",
+                  "status": "AGUARDANDO_PAGAMENTO",
+                  "total": 2400,
+                  "desconto": 0,
+                  "pontos_usados": 0,
+                  "pontos_ganhos": 0,
+                  "criado_em": "2026-12-03T18:27:16.545514+00:00",
+                  "itens": [
+                    {
+                      "produto_id": 1,
+                      "quantidade": 2,
+                      "preco": 1200
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "canalPedido obrigatorio ou invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.615524+00:00",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Registro nao encontrado",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.618523+00:00",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Estoque insuficiente",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.619525+00:00",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "unidadeId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "canalPedido": {
+                    "type": "string",
+                    "enum": [
+                      "APP",
+                      "TOTEM",
+                      "BALCAO",
+                      "PICKUP",
+                      "WEB"
+                    ]
+                  },
+                  "itens": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "produtoId": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "quantidade": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "produtoId",
+                        "quantidade"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 30
+                  },
+                  "pontos": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "unidadeId",
+                  "canalPedido",
+                  "itens"
+                ]
+              },
+              "example": {
+                "unidadeId": 1,
+                "canalPedido": "TOTEM",
+                "itens": [
+                  {
+                    "produtoId": 1,
+                    "quantidade": 2
+                  }
+                ],
+                "pontos": 0
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar pedidos permitidos e filtrar canal",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "pedidos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "canalPedido",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "APP",
+                "TOTEM",
+                "BALCAO",
+                "PICKUP",
+                "WEB"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Token ausente ou invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.539518+00:00",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "cliente_id": {
+                            "type": "integer"
+                          },
+                          "unidade_id": {
+                            "type": "integer"
+                          },
+                          "canalPedido": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "desconto": {
+                            "type": "integer"
+                          },
+                          "pontos_usados": {
+                            "type": "integer"
+                          },
+                          "pontos_ganhos": {
+                            "type": "integer"
+                          },
+                          "criado_em": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 1,
+                  "dados": [
+                    {
+                      "id": 1,
+                      "cliente_id": 1,
+                      "unidade_id": 1,
+                      "canalPedido": "TOTEM",
+                      "status": "AGUARDANDO_PAGAMENTO",
+                      "total": 2400,
+                      "desconto": 0,
+                      "pontos_usados": 0,
+                      "pontos_ganhos": 0,
+                      "criado_em": "2026-12-03T18:27:16.545514+00:00"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Status invalido",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.147703+00:00",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}": {
+      "get": {
+        "summary": "Consultar pedido e itens",
+        "description": "Permissoes: Dono ou equipe. Valores monetarios em centavos.",
+        "tags": [
+          "pedidos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "cliente_id": {
+                      "type": "integer"
+                    },
+                    "unidade_id": {
+                      "type": "integer"
+                    },
+                    "canalPedido": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "desconto": {
+                      "type": "integer"
+                    },
+                    "pontos_usados": {
+                      "type": "integer"
+                    },
+                    "pontos_ganhos": {
+                      "type": "integer"
+                    },
+                    "criado_em": {
+                      "type": "string"
+                    },
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "produto_id": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          },
+                          "preco": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "cliente_id": 1,
+                  "unidade_id": 1,
+                  "canalPedido": "TOTEM",
+                  "status": "PAGO",
+                  "total": 2400,
+                  "desconto": 0,
+                  "pontos_usados": 0,
+                  "pontos_ganhos": 0,
+                  "criado_em": "2026-12-03T18:27:16.545514+00:00",
+                  "itens": [
+                    {
+                      "produto_id": 1,
+                      "quantidade": 2,
+                      "preco": 1200
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Sem permissao",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.898104+00:00",
+                  "path": "/pedidos/1"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/pagamentos": {
+      "post": {
+        "summary": "Solicitar pagamento ao gateway mock",
+        "description": "Permissoes: Dono ou ATENDENTE, GERENTE, ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "pedidos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provedor": {
+                      "type": "string"
+                    },
+                    "referencia": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "mensagem": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "provedor": "MOCK",
+                  "referencia": "mock-1",
+                  "status": "APROVADO",
+                  "mensagem": "Pagamento simulado, sem cobranca real"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provedor": {
+                      "type": "string"
+                    },
+                    "referencia": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "mensagem": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "provedor": "MOCK",
+                  "referencia": "mock-1",
+                  "status": "APROVADO",
+                  "mensagem": "Pagamento simulado, sem cobranca real"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Pagamento ja processado",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:17.151699+00:00",
+                  "path": "/pedidos/1/pagamentos"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/pagamentos"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/pagamentos"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/pagamentos"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/pagamentos"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resultado": {
+                    "type": "string",
+                    "enum": [
+                      "APROVADO",
+                      "RECUSADO"
+                    ]
+                  }
+                },
+                "required": [
+                  "resultado"
+                ]
+              },
+              "example": {
+                "resultado": "APROVADO"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/status": {
+      "patch": {
+        "summary": "Atualizar status ou cancelar",
+        "description": "Permissoes: COZINHA, ATENDENTE, GERENTE ou ADMIN; dono cancela antes de pagar. Valores monetarios em centavos.",
+        "tags": [
+          "pedidos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "cliente_id": {
+                      "type": "integer"
+                    },
+                    "unidade_id": {
+                      "type": "integer"
+                    },
+                    "canalPedido": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "desconto": {
+                      "type": "integer"
+                    },
+                    "pontos_usados": {
+                      "type": "integer"
+                    },
+                    "pontos_ganhos": {
+                      "type": "integer"
+                    },
+                    "criado_em": {
+                      "type": "string"
+                    },
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "produto_id": {
+                            "type": "integer"
+                          },
+                          "quantidade": {
+                            "type": "integer"
+                          },
+                          "preco": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "cliente_id": 1,
+                  "unidade_id": 1,
+                  "canalPedido": "TOTEM",
+                  "status": "EM_PREPARO",
+                  "total": 2400,
+                  "desconto": 0,
+                  "pontos_usados": 0,
+                  "pontos_ganhos": 0,
+                  "criado_em": "2026-12-03T18:27:16.545514+00:00",
+                  "itens": [
+                    {
+                      "produto_id": 1,
+                      "quantidade": 2,
+                      "preco": 1200
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Transicao invalida",
+                  "details": [],
+                  "timestamp": "2026-12-03T18:27:16.621525+00:00",
+                  "path": "/pedidos/1/status"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/status"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/status"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/status"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/pedidos/{id}/status"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "example": {
+                "status": "EM_PREPARO"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fidelidade": {
+      "get": {
+        "summary": "Consultar pontos e consentimento",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "fidelidade"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pontos": {
+                      "type": "integer"
+                    },
+                    "consentimento": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "pontos": 24,
+                  "consentimento": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fidelidade/historico": {
+      "get": {
+        "summary": "Consultar resgates e ganhos por pedido",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "fidelidade"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pedidoId": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "pontosUsados": {
+                            "type": "integer"
+                          },
+                          "pontosGanhos": {
+                            "type": "integer"
+                          },
+                          "pedidoCriadoEm": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 2,
+                  "dados": [
+                    {
+                      "pedidoId": 1,
+                      "status": "ENTREGUE",
+                      "pontosUsados": 0,
+                      "pontosGanhos": 24,
+                      "pedidoCriadoEm": "2026-12-03T18:27:16.545514+00:00"
+                    },
+                    {
+                      "pedidoId": 3,
+                      "status": "CANCELADO",
+                      "pontosUsados": 10,
+                      "pontosGanhos": 0,
+                      "pedidoCriadoEm": "2026-12-03T18:27:16.651035+00:00"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/historico"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/historico"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/historico"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/historico"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/historico"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fidelidade/consentimento": {
+      "patch": {
+        "summary": "Registrar ou revogar consentimento",
+        "description": "Permissoes: Autenticado. Valores monetarios em centavos.",
+        "tags": [
+          "fidelidade"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "consentimento": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "consentimento": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/consentimento"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/consentimento"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/consentimento"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/consentimento"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/fidelidade/consentimento"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "consentimento": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "consentimento"
+                ]
+              },
+              "example": {
+                "consentimento": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auditoria": {
+      "get": {
+        "summary": "Consultar auditoria",
+        "description": "Permissoes: GERENTE ou ADMIN. Valores monetarios em centavos.",
+        "tags": [
+          "auditoria"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "dados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "usuario_id": {
+                            "type": "integer"
+                          },
+                          "acao": {
+                            "type": "string"
+                          },
+                          "recurso": {
+                            "type": "string"
+                          },
+                          "criado_em": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "page": 1,
+                  "limit": 100,
+                  "total": 10,
+                  "dados": [
+                    {
+                      "id": 1,
+                      "usuario_id": 1,
+                      "acao": "LOGIN",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.450957+00:00"
+                    },
+                    {
+                      "id": 2,
+                      "usuario_id": 2,
+                      "acao": "LOGIN",
+                      "recurso": "2",
+                      "criado_em": "2026-12-03T18:27:16.529536+00:00"
+                    },
+                    {
+                      "id": 3,
+                      "usuario_id": 1,
+                      "acao": "PEDIDO_CRIADO",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.546514+00:00"
+                    },
+                    {
+                      "id": 4,
+                      "usuario_id": 1,
+                      "acao": "PAGAMENTO_APROVADO",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.559515+00:00"
+                    },
+                    {
+                      "id": 5,
+                      "usuario_id": 2,
+                      "acao": "STATUS_EM_PREPARO",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.570514+00:00"
+                    },
+                    {
+                      "id": 6,
+                      "usuario_id": 2,
+                      "acao": "STATUS_PRONTO",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.578546+00:00"
+                    },
+                    {
+                      "id": 7,
+                      "usuario_id": 2,
+                      "acao": "STATUS_ENTREGUE",
+                      "recurso": "1",
+                      "criado_em": "2026-12-03T18:27:16.586517+00:00"
+                    },
+                    {
+                      "id": 8,
+                      "usuario_id": 1,
+                      "acao": "PEDIDO_CRIADO",
+                      "recurso": "2",
+                      "criado_em": "2026-12-03T18:27:16.595533+00:00"
+                    },
+                    {
+                      "id": 9,
+                      "usuario_id": 1,
+                      "acao": "PAGAMENTO_RECUSADO",
+                      "recurso": "2",
+                      "criado_em": "2026-12-03T18:27:16.606514+00:00"
+                    },
+                    {
+                      "id": 10,
+                      "usuario_id": 2,
+                      "acao": "CONSULTA_AUDITORIA",
+                      "recurso": "auditoria",
+                      "criado_em": "2026-12-03T18:27:16.622523+00:00"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token ausente, expirado ou invalido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_401",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auditoria"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Perfil ou propriedade sem permissao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_403",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auditoria"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_404",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auditoria"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Regra de negocio ou conflito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_409",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auditoria"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados invalidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "error": "ERRO_422",
+                  "message": "Mensagem conforme a regra",
+                  "details": [],
+                  "timestamp": "2026-12-03T00:00:00Z",
+                  "path": "/auditoria"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token opaco com validade de 1 hora. Nao e JWT."
+      }
+    },
+    "schemas": {
+      "Erro": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
