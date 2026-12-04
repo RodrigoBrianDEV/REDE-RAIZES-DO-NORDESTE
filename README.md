@@ -3,7 +3,7 @@
 RODRIGO BRIAN BEZERRA ARAÚJO  
 RU: 5053607
 
-API simples para uma rede de lanchonetes. Fluxo principal: pedido, pagamento mock, preparo e entrega. Código com poucos comentários.
+API simples para uma rede de lanchonetes. Fluxo principal: pedido, pagamento mock, preparo e entrega.
 
 ## Rodar
 
